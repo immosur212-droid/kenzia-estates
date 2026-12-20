@@ -2428,44 +2428,31 @@ h1 {
     .page-title { font-size: 1.8rem; }
 }
 /* ============================================
-   FIX blog-post.html — classe exacte identifiée
+   FIX blog-post.html — CORRECTION
    ============================================ */
 
-/* Le conteneur interne du titre */
-.blog-post-hero-content {
-    padding-top: 40px !important;    /* espace au-dessus du titre */
-    padding-bottom: 30px;
-}
-
-/* Le parent (la bannière sombre avec image de fond) */
+/* 1. ANNULER le display:flex forcé qui a tout cassé */
 .blog-post-hero,
 .post-hero-banner,
 [class*="post-hero"] {
-    min-height: 380px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    align-items: center !important;
-    background-position: center center !important;
-    background-size: cover !important;
+    display: revert !important;          /* revient au layout d'origine */
+    min-height: revert !important;
+    flex-direction: revert !important;
+    justify-content: revert !important;
+    align-items: revert !important;
 }
 
-/* Sécurité : le H1 ne touche jamais le haut */
+/* 2. Pousser le H1 vers le bas (margin, pas padding) */
 .blog-post-hero-content h1,
 .blog-post-hero-content .page-title {
-    margin-top: 0 !important;
-    padding-top: 0 !important;
+    margin-top: 70px !important;         /* espace au-dessus du titre */
+    margin-bottom: 20px;
 }
 
-/* Responsive */
+/* 3. Responsive */
 @media (max-width: 768px) {
-    .blog-post-hero-content {
-        padding-top: 25px !important;
-        padding-bottom: 20px;
-    }
-    .blog-post-hero,
-    .post-hero-banner,
-    [class*="post-hero"] {
-        min-height: 300px !important;
+    .blog-post-hero-content h1,
+    .blog-post-hero-content .page-title {
+        margin-top: 50px !important;
     }
 }

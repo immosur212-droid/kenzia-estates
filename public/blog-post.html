@@ -21,6 +21,9 @@
             position: relative;
             height: 400px;
             overflow: hidden;
+            /* ✅ CORRECTION : Compense la hauteur de la navbar fixe/sticky */
+            /* Ajustez cette valeur (ex: 70px, 80px, 100px) à la hauteur réelle de votre .navbar */
+            margin-top: 80px; 
         }
         
         .blog-post-hero-image {
@@ -69,410 +72,391 @@
         }
         
        /* ============================================
-   TYPOGRAPHIE OPTIMISÉE POUR LA LECTURE
-   ============================================ */
-.blog-post-content {
-    max-width: 900px; /* Largeur optimale de lecture */
-    margin: 0 auto;
-    padding: 60px 30px;
-    font-size: 1.125rem; /* 18px - plus confortable */
-    line-height: 1.8; /* Interlignage généreux */
-    color: #2d3748; /* Gris foncé plus doux que le noir */
-    font-family: 'Montserrat', sans-serif;
-}
+       TYPOGRAPHIE OPTIMISÉE POUR LA LECTURE
+       ============================================ */
+        .blog-post-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 30px;
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #2d3748;
+            font-family: 'Montserrat', sans-serif;
+        }
 
-/* Paragraphes */
-.blog-post-content p {
-    margin-bottom: 1.75rem; /* Espacement entre paragraphes */
-    text-align: justify; /* Texte justifié pour un rendu pro */
-    hyphens: auto; /* Césure automatique */
-}
+        .blog-post-content p {
+            margin-bottom: 1.75rem;
+            text-align: justify;
+            hyphens: auto;
+        }
 
-/* Titres H2 - Impact visuel */
-.blog-post-content h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 2rem;
-    color: #1a202c;
-    margin: 3rem 0 1.5rem;
-    font-weight: 700;
-    line-height: 1.3;
-    padding-bottom: 0.75rem;
-    border-bottom: 3px solid #b89970; /* Ligne dorée sous les titres */
-}
+        .blog-post-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #1a202c;
+            margin: 3rem 0 1.5rem;
+            font-weight: 700;
+            line-height: 1.3;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid #b89970;
+        }
 
-/* Titres H3 - Sous-sections */
-.blog-post-content h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
-    color: #2d3748;
-    margin: 2.5rem 0 1rem;
-    font-weight: 600;
-}
+        .blog-post-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #2d3748;
+            margin: 2.5rem 0 1rem;
+            font-weight: 600;
+        }
 
-/* Listes - Meilleure lisibilité */
-.blog-post-content ul,
-.blog-post-content ol {
-    margin: 1.5rem 0;
-    padding-left: 2rem;
-}
+        .blog-post-content ul,
+        .blog-post-content ol {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
 
-.blog-post-content li {
-    margin-bottom: 0.75rem;
-    line-height: 1.7;
-    position: relative;
-}
+        .blog-post-content li {
+            margin-bottom: 0.75rem;
+            line-height: 1.7;
+            position: relative;
+        }
 
-/* Listes à puces personnalisées */
-.blog-post-content ul li::marker {
-    color: #b89970;
-    font-size: 1.2rem;
-}
+        .blog-post-content ul li::marker {
+            color: #b89970;
+            font-size: 1.2rem;
+        }
 
-/* Listes numérotées */
-.blog-post-content ol li::marker {
-    color: #b89970;
-    font-weight: 600;
-}
+        .blog-post-content ol li::marker {
+            color: #b89970;
+            font-weight: 600;
+        }
 
-/* Liens */
-.blog-post-content a {
-    color: #b89970;
-    text-decoration: none;
-    border-bottom: 2px solid rgba(184, 153, 112, 0.3);
-    transition: all 0.3s ease;
-    font-weight: 600;
-}
+        .blog-post-content a {
+            color: #b89970;
+            text-decoration: none;
+            border-bottom: 2px solid rgba(184, 153, 112, 0.3);
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
 
-.blog-post-content a:hover {
-    color: #1a202c;
-    border-bottom-color: #b89970;
-}
+        .blog-post-content a:hover {
+            color: #1a202c;
+            border-bottom-color: #b89970;
+        }
 
-/* ============================================
-   ÉLÉMENTS VISUELS ATTRACTIFS
-   ============================================ */
+        /* ============================================
+        ÉLÉMENTS VISUELS ATTRACTIFS
+        ============================================ */
+        .blog-post-content blockquote {
+            border-left: 4px solid #b89970;
+            background: linear-gradient(to right, rgba(184, 153, 112, 0.05), transparent);
+            padding: 1.5rem 2rem;
+            margin: 2.5rem 0;
+            font-style: italic;
+            color: #4a5568;
+            border-radius: 0 8px 8px 0;
+            font-size: 1.1rem;
+        }
 
-/* Citations/Encadrés */
-.blog-post-content blockquote {
-    border-left: 4px solid #b89970;
-    background: linear-gradient(to right, rgba(184, 153, 112, 0.05), transparent);
-    padding: 1.5rem 2rem;
-    margin: 2.5rem 0;
-    font-style: italic;
-    color: #4a5568;
-    border-radius: 0 8px 8px 0;
-    font-size: 1.1rem;
-}
+        .blog-post-content strong {
+            color: #1a202c;
+            font-weight: 700;
+        }
 
-/* Exemples/Notes importantes */
-.blog-post-content strong {
-    color: #1a202c;
-    font-weight: 700;
-}
+        .blog-post-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin: 2.5rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
 
-/* Images */
-.blog-post-content img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 12px;
-    margin: 2.5rem 0;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-}
+        @media (min-width: 1024px) {
+            .blog-post-content img.align-left {
+                float: left;
+                width: 40%;
+                margin: 1rem 2rem 1rem 0;
+            }
+            
+            .blog-post-content img.align-right {
+                float: right;
+                width: 40%;
+                margin: 1rem 0 1rem 2rem;
+            }
+        }
 
-        /* Images alignées à gauche/droite sur grand écran */
-@media (min-width: 1024px) {
-    .blog-post-content img.align-left {
-        float: left;
-        width: 40%;
-        margin: 1rem 2rem 1rem 0;
-    }
-    
-    .blog-post-content img.align-right {
-        float: right;
-        width: 40%;
-        margin: 1rem 0 1rem 2rem;
-    }
-}
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+        }
 
-/* Galerie d'images */
-.image-gallery {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-    margin: 2.5rem 0;
-}
+        .image-gallery img {
+            margin: 0;
+            border-radius: 8px;
+        }
 
-.image-gallery img {
-    margin: 0;
-    border-radius: 8px;
-}
+        /* ============================================
+        TABLEAUX ET DONNÉES
+        ============================================ */
+        .blog-post-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            display: block;
+        }
 
-@media (max-width: 768px) {
-    .blog-post-content {
-        padding: 40px 20px;
-        max-width: 100%;
-    }
-    
-    .image-gallery {
-        grid-template-columns: 1fr;
-    }
-}
+        .blog-post-content th {
+            background: #b89970;
+            color: var(--bleu-nuit);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
 
-/* ============================================
-   TABLEAUX ET DONNÉES
-   ============================================ */
-.blog-post-content table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 2rem 0;
-    background: var(--white);
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    display: block;
-}
+        .blog-post-content td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
 
-.blog-post-content th {
-    background: #b89970;
-    color: var(--bleu-nuit);
-    padding: 1rem;
-    text-align: left;
-    font-weight: 600;
-}
+        .blog-post-content tr:hover {
+            background: #f7fafc;
+        }
 
-.blog-post-content td {
-    padding: 1rem;
-    border-bottom: 1px solid #e2e8f0;
-}
+        /* ============================================
+        CALLS TO ACTION (CTA)
+        ============================================ */
+        .blog-post-content .cta-box {
+            background: linear-gradient(135deg, #b89970 0%, #a08260 100%);
+            color: var(--bleu-nuit);
+            padding: 2.5rem;
+            border-radius: 12px;
+            margin: 3rem 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(184, 153, 112, 0.3);
+        }
 
-.blog-post-content tr:hover {
-    background: #f7fafc;
-}
+        .blog-post-content .cta-box h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--bleu-nuit);
+        }
 
-/* ============================================
-   CALLS TO ACTION (CTA)
-   ============================================ */
-.blog-post-content .cta-box {
-    background: linear-gradient(135deg, #b89970 0%, #a08260 100%);
-    color: var(--bleu-nuit);
-    padding: 2.5rem;
-    border-radius: 12px;
-    margin: 3rem 0;
-    text-align: center;
-    box-shadow: 0 10px 30px rgba(184, 153, 112, 0.3);
-}
+        .blog-post-content .cta-box p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
 
-.blog-post-content .cta-box h3 {
-    font-size: 1.75rem;
-    margin-bottom: 1rem;
-    color: var(--bleu-nuit);
-}
+        .blog-post-content .cta-box a {
+            display: inline-block;
+            background: var(--bleu-nuit);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+        }
 
-.blog-post-content .cta-box p {
-    font-size: 1.1rem;
-    margin-bottom: 1.5rem;
-    text-align: center;
-}
+        .blog-post-content .cta-box a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(26, 32, 44, 0.3);
+        }
 
-.blog-post-content .cta-box a {
-    display: inline-block;
-    background: var(--bleu-nuit);
-    color: var(--white);
-    padding: 1rem 2.5rem;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 600;
-    margin-top: 1rem;
-    transition: all 0.3s ease;
-    border: none;
-}
+        /* ============================================
+        FAQ SECTION
+        ============================================ */
+        .blog-post-content .faq-item {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid #b89970;
+        }
 
-.blog-post-content .cta-box a:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(26, 32, 44, 0.3);
-}
+        .blog-post-content .faq-item h3 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: #1a202c;
+        }
 
-/* ============================================
-   FAQ SECTION
-   ============================================ */
-.blog-post-content .faq-item {
-    background: #f7fafc;
-    border-radius: 8px;
-    padding: 1.5rem;
-    margin: 1.5rem 0;
-    border-left: 4px solid #b89970;
-}
+        .blog-post-content .faq-item p {
+            margin-bottom: 0;
+            color: #4a5568;
+        }
 
-.blog-post-content .faq-item h3 {
-    margin-top: 0;
-    font-size: 1.2rem;
-    color: #1a202c;
-}
+        /* ============================================
+        HERO SECTION AMÉLIORÉE
+        ============================================ */
+        .blog-post-hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            font-weight: 700;
+        }
 
-.blog-post-content .faq-item p {
-    margin-bottom: 0;
-    color: #4a5568;
-}
+        .blog-post-meta {
+            display: inline-flex;
+            justify-content: center;
+            gap: 2rem;
+            font-size: 1rem;
+            opacity: 0.95;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            margin: 0 auto;
+        }
 
-/* ============================================
-   HERO SECTION AMÉLIORÉE
-   ============================================ */
-.blog-post-hero-content h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 3.5rem;
-    color: var(--white);
-    margin-bottom: 1.5rem;
-    line-height: 1.2;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-    font-weight: 700;
-}
+        .blog-post-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
 
-.blog-post-meta {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    font-size: 1rem;
-    opacity: 0.95;
-    background: rgba(255, 255, 255, 0.1);
-    padding: 1rem 2rem;
-    border-radius: 50px;
-    backdrop-filter: blur(10px);
-    display: inline-flex;
-    margin: 0 auto;
-}
+        /* ============================================
+        PROGRESS BAR DE LECTURE
+        ============================================ */
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #b89970, #a08260);
+            z-index: 1001;
+            transition: width 0.1s ease;
+        }
 
-.blog-post-meta span {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
+        /* ============================================
+        TABLE DES MATIÈRES FLOTTANTE
+        ============================================ */
+        .toc {
+            position: sticky;
+            top: 100px;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
 
-/* ============================================
-   PROGRESS BAR DE LECTURE
-   ============================================ */
-.reading-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 0%;
-    height: 4px;
-    background: linear-gradient(90deg, #b89970, #a08260);
-    z-index: 1001;
-    transition: width 0.1s ease;
-}
+        .toc h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #1a202c;
+        }
 
-/* ============================================
-   TABLE DES MATIÈRES FLOTTEANTE
-   ============================================ */
-.toc {
-    position: sticky;
-    top: 100px;
-    background: var(--white);
-    padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    margin-bottom: 2rem;
-}
+        .toc ul {
+            list-style: none;
+            padding: 0;
+        }
 
-.toc h3 {
-    font-size: 1.2rem;
-    margin-bottom: 1rem;
-    color: #1a202c;
-}
+        .toc li {
+            margin-bottom: 0.5rem;
+        }
 
-.toc ul {
-    list-style: none;
-    padding: 0;
-}
+        .toc a {
+            color: #4a5568;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
 
-.toc li {
-    margin-bottom: 0.5rem;
-}
+        .toc a:hover {
+            color: #b89970;
+        }
 
-.toc a {
-    color: #4a5568;
-    text-decoration: none;
-    font-size: 0.95rem;
-    transition: color 0.3s ease;
-}
+        /* ============================================
+        RESPONSIVE DESIGN
+        ============================================ */
+        @media (max-width: 768px) {
+            .blog-post-hero {
+                /* ✅ CORRECTION MOBILE : Ajustez si votre navbar est plus haute sur mobile */
+                margin-top: 70px; 
+                height: 350px; /* Légèrement réduit sur mobile pour un meilleur ratio */
+            }
 
-.toc a:hover {
-    color: #b89970;
-}
+            .blog-post-content {
+                padding: 40px 20px;
+                font-size: 1.0625rem;
+            }
+            
+            .blog-post-hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .blog-post-content h2 {
+                font-size: 1.75rem;
+            }
+            
+            .blog-post-content h3 {
+                font-size: 1.3rem;
+            }
+            
+            .blog-post-meta {
+                flex-direction: column;
+                gap: 0.75rem;
+                padding: 0.75rem 1.5rem;
+            }
+            
+            .toc {
+                display: none;
+            }
+        }
 
-/* ============================================
-   RESPONSIVE DESIGN
-   ============================================ */
-@media (max-width: 768px) {
-    .blog-post-content {
-        padding: 40px 20px;
-        font-size: 1.0625rem; /* 17px sur mobile */
-    }
-    
-    .blog-post-hero-content h1 {
-        font-size: 2.2rem;
-    }
-    
-    .blog-post-content h2 {
-        font-size: 1.75rem;
-    }
-    
-    .blog-post-content h3 {
-        font-size: 1.3rem;
-    }
-    
-    .blog-post-meta {
-        flex-direction: column;
-        gap: 0.75rem;
-        padding: 0.75rem 1.5rem;
-    }
-    
-    .toc {
-        display: none; /* Cache la TOC sur mobile */
-    }
-}
+        /* ============================================
+        EFFETS DE SURVOL ET ANIMATIONS
+        ============================================ */
+        .blog-post-content a {
+            position: relative;
+        }
 
-/* ============================================
-   EFFETS DE SURVOL ET ANIMATIONS
-   ============================================ */
-.blog-post-content a {
-    position: relative;
-}
+        .blog-post-content a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #b89970;
+            transition: width 0.3s ease;
+        }
 
-.blog-post-content a::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: #b89970;
-    transition: width 0.3s ease;
-}
+        .blog-post-content a:hover::after {
+            width: 100%;
+        }
 
-.blog-post-content a:hover::after {
-    width: 100%;
-}
+        .blog-post-content p {
+            animation: fadeIn 0.5s ease;
+        }
 
-/* Animation d'entrée des paragraphes */
-.blog-post-content p {
-    animation: fadeIn 0.5s ease;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
     </style>
 </head>
 <body>
     <div class="reading-progress"></div>
+    
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="container">
@@ -603,7 +587,6 @@
                     year: 'numeric'
                 });
                 
-                // Mettre à jour le titre de la page
                 document.title = `${article.title} | Kenzia Estates`;
                 
                 contentDiv.innerHTML = `
@@ -616,11 +599,11 @@
                         <div class="blog-post-hero-content">
                             <h1>${article.title}</h1>
                             <div class="share-buttons" style="text-align: center; margin: 2rem 0;">
-                            <p style="color: var(--text-muted); margin-bottom: 1rem;">Partager cet article :</p>
-                            <a href="https://www.linkedin.com/shareArticle?mini=true&url=${window.location.href}" target="_blank" style="margin: 0 10px; color: #0077b5; font-size: 1.5rem;"><i class="fab fa-linkedin"></i></a>
-                            <a href="https://www.facebook.com/sharer/sharer.php?u=${window.location.href}" target="_blank" style="margin: 0 10px; color: #1877f2; font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
-                            <a href="https://twitter.com/intent/tweet?url=${window.location.href}&text=${document.title}" target="_blank" style="margin: 0 10px; color: #1da1f2; font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
-                        </div>
+                                <p style="color: var(--white); opacity: 0.9; margin-bottom: 1rem;">Partager cet article :</p>
+                                <a href="https://www.linkedin.com/shareArticle?mini=true&url=${window.location.href}" target="_blank" style="margin: 0 10px; color: #ffffff; font-size: 1.5rem; transition: color 0.3s;"><i class="fab fa-linkedin"></i></a>
+                                <a href="https://www.facebook.com/sharer/sharer.php?u=${window.location.href}" target="_blank" style="margin: 0 10px; color: #ffffff; font-size: 1.5rem; transition: color 0.3s;"><i class="fab fa-facebook"></i></a>
+                                <a href="https://twitter.com/intent/tweet?url=${window.location.href}&text=${document.title}" target="_blank" style="margin: 0 10px; color: #ffffff; font-size: 1.5rem; transition: color 0.3s;"><i class="fab fa-twitter"></i></a>
+                            </div>
                             <div class="blog-post-meta">
                                 <span><i class="fas fa-user"></i> ${article.author_name || 'Admin'}</span>
                                 <span><i class="fas fa-calendar"></i> ${date}</span>
@@ -630,60 +613,68 @@
                     </div>
                     <div class="blog-post-content">
                         ${article.content}
-                        <div style="margin-top: 60px; padding-top: 40px; border-top: 2px solid var(--border-light);">
-                            <a href="/blog.html" class="back-link">
+                        <div style="margin-top: 60px; padding-top: 40px; border-top: 2px solid var(--border-light, #e2e8f0);">
+                            <a href="/blog.html" class="back-link" style="color: #b89970; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
                                 <i class="fas fa-arrow-left"></i> Retour au blog
                             </a>
                         </div>
                     </div>
                 `;
                 
+                // Réinitialiser la barre de progression après le chargement du contenu
+                window.dispatchEvent(new Event('scroll'));
+                
             } catch (error) {
                 console.error('Erreur:', error);
                 contentDiv.innerHTML = `
-                    <div class="error-state">
-                        <i class="fas fa-exclamation-triangle"></i>
+                    <div class="error-state" style="text-align: center; padding: 100px 20px;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #b89970; margin-bottom: 1rem;"></i>
                         <h2>${error.message}</h2>
-                        <p style="color: var(--text-muted);">Veuillez réessayer plus tard.</p>
-                        <a href="/blog.html" class="back-link">
+                        <p style="color: var(--text-muted, #718096);">Veuillez réessayer plus tard.</p>
+                        <a href="/blog.html" class="back-link" style="color: #b89970; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem;">
                             <i class="fas fa-arrow-left"></i> Retour au blog
                         </a>
                     </div>
                 `;
             }
         });
-            // Barre de progression de lecture
-            window.onscroll = function() {
-                let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-                let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-                let scrolled = (winScroll / height) * 100;
-                document.querySelector('.reading-progress').style.width = scrolled + '%';
-        };
-        document.addEventListener('DOMContentLoaded', () => {
-    // Générer la table des matières
-    const toc = document.querySelector('.toc ul');
-    if (toc) {
-        const headings = document.querySelectorAll('.blog-post-content h2');
-        headings.forEach((heading, index) => {
-            const id = `section-${index}`;
-            heading.id = id;
-            const li = document.createElement('li');
-            li.innerHTML = `<a href="#${id}">${heading.textContent}</a>`;
-            toc.appendChild(li);
-        });
-    }
-    
-    // Smooth scroll
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        // Barre de progression de lecture
+        window.addEventListener('scroll', function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            const progressBar = document.querySelector('.reading-progress');
+            if (progressBar) {
+                progressBar.style.width = scrolled + '%';
             }
         });
-    });
-});
+
+        // Table des matières dynamique
+        document.addEventListener('DOMContentLoaded', () => {
+            const toc = document.querySelector('.toc ul');
+            if (toc) {
+                const headings = document.querySelectorAll('.blog-post-content h2');
+                headings.forEach((heading, index) => {
+                    const id = `section-${index}`;
+                    heading.id = id;
+                    const li = document.createElement('li');
+                    li.innerHTML = `<a href="#${id}">${heading.textContent}</a>`;
+                    toc.appendChild(li);
+                });
+            }
+            
+            // Smooth scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        });
     </script>
 </body>
 </html>

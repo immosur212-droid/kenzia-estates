@@ -2437,7 +2437,7 @@ body {
 /* Sécurité : si le h1 est directement dans body */
 body > .blog-page h1,
 body > .blog-hero h1 {
-    margin-top: 0;
+    margin-top: 10;
 }
 
 /* Version mobile */

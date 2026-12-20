@@ -2380,44 +2380,80 @@ select.form-control {
         grid-template-columns: 1fr;
     }
 }
-cat >> /var/www/kenzia-estates/public/css/style.css << 'EOF'
+/* ============================================
+   CORRECTION CHEVAUCHEMENT NAVBAR (Blog & Autres pages)
+   ============================================ */
 
-/* Forcer l'affichage du titre */
-.page-hero {
-    overflow: visible !important;
-    min-height: 400px !important;
+/* 1. Compensation globale unique pour la navbar fixe */
+body {
+    padding-top: var(--navbar-height); /* Pousse tout le contenu sous la navbar (80px par défaut) */
+}
+
+/* 2. Ajustement des bannières de page (Contact, Blog, etc.) */
+/* On cible .page-hero ainsi que d'éventuelles classes spécifiques au blog */
+.page-hero,
+.blog-hero,
+.blog-header {
+    background: var(--bleu-nuit);
+    color: var(--white);
+    text-align: center;
+    /* Le padding-top de 160px inclut les 80px de la navbar + 80px d'espace visuel respirant */
+    padding: 160px 20px 80px; 
+    margin-top: 0; /* CORRECTION : Suppression du margin-top qui causait un décalage double ou un chevauchement */
 }
 
 .page-title {
-    position: relative !important;
-    z-index: 10 !important;
-    margin-top: 60px !important;
-    padding-top: 30px !important;
+    font-size: 3rem;
+    color: var(--white);
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 10;
 }
 
-@media (max-width: 768px) {
-    .page-hero {
-        min-height: 300px !important;
+.page-subtitle {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--sandstone);
+}
+
+/* 3. Sécurité supplémentaire pour le contenu principal du blog si pas de hero */
+main.blog-container,
+main.blog-post-container {
+    padding-top: 20px;
+}
+
+/* ============================================
+   RESPONSIVE - CORRECTION NAVBAR
+   ============================================ */
+@media (max-width: 992px) {
+    :root {
+        --navbar-height: 70px; /* Ajustement si la navbar rétrécit sur tablette */
+    }
+    
+    .page-hero,
+    .blog-hero,
+    .blog-header {
+        padding: 140px 20px 60px;
     }
     
     .page-title {
-        margin-top: 40px !important;
-        padding-top: 20px !important;
+        font-size: 2.2rem;
     }
 }
-/* ============================================
-   COMPENSATION NAVBAR FIXE/STICKY
-   ============================================ */
 
-/* Ajustez 80px à la hauteur réelle de votre navbar */
-body {
-    padding-top: 80px;
-}
-
-/* Si votre navbar change de hauteur sur mobile */
 @media (max-width: 768px) {
-    body {
-        padding-top: 70px;
+    :root {
+        --navbar-height: 60px; /* Ajustement pour mobile (menu hamburger) */
+    }
+
+    .page-hero,
+    .blog-hero,
+    .blog-header {
+        padding: 120px 20px 50px;
+    }
+    
+    .page-title {
+        font-size: 1.8rem;
     }
 }
-EOF

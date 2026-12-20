@@ -2405,4 +2405,19 @@ cat >> /var/www/kenzia-estates/public/css/style.css << 'EOF'
         padding-top: 20px !important;
     }
 }
+/* ============================================
+   COMPENSATION NAVBAR FIXE/STICKY
+   ============================================ */
+
+/* Ajustez 80px à la hauteur réelle de votre navbar */
+body {
+    padding-top: 80px;
+}
+
+/* Si votre navbar change de hauteur sur mobile */
+@media (max-width: 768px) {
+    body {
+        padding-top: 70px;
+    }
+}
 EOF

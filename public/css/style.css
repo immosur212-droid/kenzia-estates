@@ -2344,14 +2344,30 @@ select.form-control {
         grid-template-columns: 1fr;
     }
 }
-
 /* ============================================
-   FIX DÉFINITIF — CHEVAUCHEMENT NAVBAR / TITRES
-   (blog.html, blog-post.html, contact, etc.)
+   FIX DÉFINITIF v3 — NAVBAR = 75px (mesuré)
    ============================================ */
+:root {
+    --navbar-height: 75px;          /* hauteur RÉELLE mesurée en console */
+}
 
-/* 1. Bannières de page : on cible toutes les classes plausibles
-      + un sélecteur structurel de secours (première section du <main>) */
+/* 1. Compensation globale : le contenu démarre pile sous la navbar */
+body {
+    padding-top: var(--navbar-height) !important;
+}
+
+/* 2. Annuler tout margin-top résiduel (sinon double décalage) */
+.hero,
+.page-hero,
+[class*="hero"],
+[class*="header"],
+main > section:first-of-type,
+main > div:first-of-type {
+    margin-top: 0 !important;
+}
+
+/* 3. Air AU-DESSUS du titre sur les pages internes.
+      On EXCLUT .hero (accueil) pour ne pas casser son centrage plein écran. */
 .page-hero,
 .blog-hero,
 .blog-header,
@@ -2359,87 +2375,54 @@ select.form-control {
 .blog-post-hero,
 .post-hero,
 .article-hero,
-main > .section:first-child,
-main > section:first-child {
+main > section:first-of-type:not(.hero),
+main > div:first-of-type:not(.hero) {
     position: relative;
-    margin-top: 0 !important;
-    padding-top: 80px !important;
+    padding-top: 80px !important;   /* titre bien dégagé sous la navbar */
     padding-bottom: 60px;
     z-index: 1;
 }
 
-/* Le titre ne doit JAMAIS être aspiré vers le haut */
-.page-hero h1,
-.blog-hero h1,
-.blog-header h1,
-.blog-post-hero h1,
-.post-hero h1,
-.article-hero h1,
-.page-title {
+/* 4. Le H1 ne touche jamais le haut de sa bannière */
+h1 {
     margin-top: 0 !important;
     position: relative;
     z-index: 10;
 }
 
-/* 2. Filet de sécurité universel pour les bannières sombres (blog-post) */
+/* 5. Bannière sombre du blog-post : centrage vertical du titre */
 .blog-post-hero,
 .post-hero,
-.article-hero {
-    background-position: center top;
+.article-hero,
+main > section:first-of-type:not(.hero) {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: 320px;
-}
-
-/* 3. Sécurité supplémentaire pour le contenu principal du blog si pas de hero */
-main.blog-container,
-main.blog-post-container {
-    padding-top: 20px;
+    min-height: 340px;
+    background-position: center top;
 }
 
 /* ============================================
-   RESPONSIVE — FIX NAVBAR
+   RESPONSIVE — on suit la hauteur réelle
    ============================================ */
 @media (max-width: 992px) {
-    :root {
-        --navbar-height: 80px;
-    }
-    
-    .page-hero,
-    .blog-hero,
-    .blog-header,
-    .blog-post-hero,
-    .post-hero,
-    .article-hero,
-    main > .section:first-child,
-    main > section:first-child {
-        padding-top: 60px !important;
-    }
-    
-    .page-title {
-        font-size: 2.2rem;
+    :root { --navbar-height: 70px; }
+    .page-hero, .blog-hero, .blog-header,
+    .blog-post-hero, .post-hero, .article-hero,
+    main > section:first-of-type:not(.hero),
+    main > div:first-of-type:not(.hero) {
+        padding-top: 65px !important;
     }
 }
 
 @media (max-width: 768px) {
-    :root {
-        --navbar-height: 70px;
-    }
-
-    .page-hero,
-    .blog-hero,
-    .blog-header,
-    .blog-post-hero,
-    .post-hero,
-    .article-hero,
-    main > .section:first-child,
-    main > section:first-child {
-        padding-top: 45px !important;
+    :root { --navbar-height: 65px; }
+    .page-hero, .blog-hero, .blog-header,
+    .blog-post-hero, .post-hero, .article-hero,
+    main > section:first-of-type:not(.hero),
+    main > div:first-of-type:not(.hero) {
+        padding-top: 50px !important;
         padding-bottom: 40px;
     }
-    
-    .page-title {
-        font-size: 1.8rem;
-    }
+    .page-title { font-size: 1.8rem; }
 }

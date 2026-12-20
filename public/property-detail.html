@@ -812,28 +812,19 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
         // ============================================
-        // CONFIGURATION & GLOBAL ERROR HANDLER
+        // NULL-SAFE HELPER
         // ============================================
-        // Empêche la page blanche silencieuse en cas d'erreur JS inattendue
-        window.addEventListener('error', function(event) {
-            console.error('Global error caught:', event.error);
-            const loadingDetail = document.getElementById('loadingDetail');
-            if (loadingDetail) {
-                loadingDetail.innerHTML = `
-                    <div class="error-detail">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        <h3>Une erreur technique est survenue</h3>
-                        <p style="color: #e74c3c; font-size: 0.9rem;">${event.error ? event.error.message : 'Erreur inconnue'}</p>
-                        <p>Veuillez vérifier la console développeur (F12) ou réessayer plus tard.</p>
-                        <a href="properties.html" style="margin-top: 20px; display: inline-block; padding: 10px 20px; background: #B89970; color: white; border-radius: 5px; text-decoration: none;">
-                            <i class="fas fa-arrow-left"></i> Retour aux propriétés
-                        </a>
-                    </div>
-                `;
-            }
-        });
+        const $id = (id) => document.getElementById(id);
+        const safeSet = (id, value) => { const el = $id(id); if (el) el.textContent = value; };
+        const safeHTML = (id, html) => { const el = $id(id); if (el) el.innerHTML = html; };
+        const safeShow = (id) => { const el = $id(id); if (el) el.style.display = 'block'; };
+        const safeHide = (id) => { const el = $id(id); if (el) el.style.display = 'none'; };
 
-        const API_URL = (typeof CONFIG !== 'undefined' && CONFIG.API_URL) ? CONFIG.API_URL : '';
+        // ============================================
+        // CONFIGURATION
+        // ============================================
+        const API_URL = (typeof CONFIG !== 'undefined' && CONFIG.API_URL) ? CONFIG.API_URL : (window.location.origin + '/api');
+        
         let currentProperty = null;
         let currentImages = [];
         let currentImageIndex = 0;
@@ -848,13 +839,7 @@
             const propertyId = urlParams.get('id');
 
             if (!propertyId) {
-                console.warn('Aucun ID de propriété trouvé, redirection...');
                 window.location.href = 'properties.html';
-                return;
-            }
-
-            if (!API_URL) {
-                showError("Configuration API manquante. Vérifiez que le fichier <code>js/config.js</code> est bien présent et contient <code>const CONFIG = { API_URL: '...' };</code>");
                 return;
             }
 
@@ -869,86 +854,75 @@
                 const response = await fetch(`${API_URL}/properties/${propertyId}`);
                 
                 if (!response.ok) {
-                    throw new Error(`Erreur HTTP: ${response.status} ${response.statusText}`);
+                    throw new Error(`HTTP ${response.status}`);
                 }
 
                 const data = await response.json();
-                // Gère les formats de réponse courants (objet direct, ou enveloppé dans { data: ... } ou { property: ... })
                 const property = data.data || data.property || data;
                 currentProperty = property;
 
-                // Parser les images de manière robuste
+                // Parser les images
                 if (property.images) {
                     if (typeof property.images === 'string') {
                         try {
                             currentImages = JSON.parse(property.images);
                         } catch (e) {
-                            currentImages = [property.images]; // Fallback si c'est une URL simple
+                            currentImages = [property.images];
                         }
                     } else if (Array.isArray(property.images)) {
                         currentImages = property.images;
                     } else {
-                        currentImages = [property.image_url || 'https://via.placeholder.com/800x600?text=No+Image'];
+                        currentImages = [property.image_url || 'https://via.placeholder.com/800x600'];
                     }
                 } else {
-                    currentImages = [property.image_url || 'https://via.placeholder.com/800x600?text=No+Image'];
+                    currentImages = [property.image_url || 'https://via.placeholder.com/800x600'];
                 }
-                
-                // Sécurité : s'assurer que currentImages est un tableau valide
+
                 if (!Array.isArray(currentImages) || currentImages.length === 0) {
-                    currentImages = ['https://via.placeholder.com/800x600?text=No+Image'];
+                    currentImages = ['https://via.placeholder.com/800x600'];
                 }
 
                 fillPropertyData(property);
                 setupFavoriteButton(propertyId);
                 initGallery();
-                
-                // Initialiser la carte avec un délai pour s'assurer que le conteneur est visible
                 setTimeout(() => initMap(), 150);
-                
                 await loadSimilarProperties(propertyId);
 
-                // Afficher le contenu
-                document.getElementById('galleryLoading').style.display = 'none';
-                document.getElementById('galleryContent').style.display = 'block';
-                document.getElementById('loadingDetail').style.display = 'none';
-                document.getElementById('propertyContent').style.display = 'block';
+                safeHide('galleryLoading');
+                safeShow('galleryContent');
+                safeHide('loadingDetail');
+                safeShow('propertyContent');
 
             } catch (error) {
-                console.error('Erreur chargement propriété:', error);
-                showError(error.message || 'Une erreur est survenue lors du chargement des détails.');
+                console.error('Erreur chargement:', error);
+                showError(error.message || 'Erreur de chargement');
             }
         }
 
         function fillPropertyData(property) {
             if (!property) return;
 
-            document.getElementById('propertyTitle').textContent = property.title || 'Property';
-            document.getElementById('breadcrumbTitle').textContent = property.title || 'Property';
+            safeSet('propertyTitle', property.title || 'Property');
+            safeSet('breadcrumbTitle', property.title || 'Property');
             
-            const city = property.city ? property.city.charAt(0).toUpperCase() + property.city.slice(1) : 'Unknown City';
+            const city = property.city ? property.city.charAt(0).toUpperCase() + property.city.slice(1) : 'Unknown';
             const neighborhood = property.neighborhood || '';
-            document.getElementById('propertyLocation').textContent = neighborhood ? `${neighborhood}, ${city}` : city;
-            
-            document.getElementById('propertyPrice').textContent = property.price_label || 'Price on request';
-            document.getElementById('propertyDescription').textContent = property.description || 'No description available.';
-            
-            document.getElementById('featureBedrooms').textContent = property.bedrooms || 0;
-            document.getElementById('featureBathrooms').textContent = property.bathrooms || 0;
-            document.getElementById('featureSurface').textContent = property.surface || 0;
-            document.getElementById('featureType').textContent = property.type ? property.type.charAt(0).toUpperCase() + property.type.slice(1) : 'Unknown';
+            safeSet('propertyLocation', neighborhood ? `${neighborhood}, ${city}` : city);
+            safeSet('propertyPrice', property.price_label || 'Price on request');
+            safeSet('propertyDescription', property.description || 'No description available.');
+            safeSet('featureBedrooms', property.bedrooms || 0);
+            safeSet('featureBathrooms', property.bathrooms || 0);
+            safeSet('featureSurface', property.surface || 0);
+            safeSet('featureType', property.type ? property.type.charAt(0).toUpperCase() + property.type.slice(1) : 'Unknown');
 
             // Badges
-            const badgesContainer = document.getElementById('propertyBadges');
-            if (badgesContainer) {
-                badgesContainer.innerHTML = '';
-                if (property.transaction === 'sale') {
-                    badgesContainer.innerHTML += '<span class="badge badge-sale">For Sale</span>';
-                } else if (property.transaction === 'rent') {
-                    badgesContainer.innerHTML += '<span class="badge badge-rent">For Rent</span>';
-                }
-                if (property.is_luxury) badgesContainer.innerHTML += '<span class="badge badge-luxury">Luxury</span>';
-                if (property.is_new) badgesContainer.innerHTML += '<span class="badge badge-new">New</span>';
+            const badges = $id('propertyBadges');
+            if (badges) {
+                badges.innerHTML = '';
+                if (property.transaction === 'sale') badges.innerHTML += '<span class="badge badge-sale">For Sale</span>';
+                else if (property.transaction === 'rent') badges.innerHTML += '<span class="badge badge-rent">For Rent</span>';
+                if (property.is_luxury) badges.innerHTML += '<span class="badge badge-luxury">Luxury</span>';
+                if (property.is_new) badges.innerHTML += '<span class="badge badge-new">New</span>';
             }
 
             // Amenities
@@ -958,46 +932,45 @@
                 { icon: 'fa-ruler-combined', label: `${property.surface || 0} m²` },
                 { icon: 'fa-home', label: property.type || 'Property' },
                 { icon: 'fa-map-marker-alt', label: city },
-                { icon: 'fa-tag', label: property.transaction === 'sale' ? 'For Sale' : (property.transaction === 'rent' ? 'For Rent' : 'Available') },
-                ...(property.is_luxury ? [{ icon: 'fa-gem', label: 'Luxury Property' }] : []),
-                ...(property.is_new ? [{ icon: 'fa-star', label: 'New Listing' }] : [])
+                { icon: 'fa-tag', label: property.transaction === 'sale' ? 'For Sale' : (property.transaction === 'rent' ? 'For Rent' : 'Available') }
             ];
 
-            const amenitiesGrid = document.getElementById('amenitiesGrid');
-            if (amenitiesGrid) {
-                amenitiesGrid.innerHTML = amenities.map(a => `
-                    <div class="amenity-item">
-                        <i class="fas ${a.icon}"></i>
-                        <span>${a.label}</span>
-                    </div>
-                `).join('');
-            }
+            safeHTML('amenitiesGrid', amenities.map(a => `
+                <div class="amenity-item">
+                    <i class="fas ${a.icon}"></i>
+                    <span>${a.label}</span>
+                </div>
+            `).join(''));
         }
 
         // ============================================
-        // GALLERY FUNCTIONS
+        // GALLERY
         // ============================================
         function initGallery() {
-            document.getElementById('totalImages').textContent = currentImages.length;
+            safeSet('totalImages', currentImages.length);
             updateGallery();
         }
 
         function updateGallery() {
-            const mainImage = document.getElementById('mainImage');
-            const thumbnailsContainer = document.getElementById('galleryThumbnails');
-            const currentSpan = document.getElementById('currentImage');
+            const mainImage = $id('mainImage');
+            const thumbnailsContainer = $id('galleryThumbnails');
+            const currentSpan = $id('currentImage');
 
-            mainImage.src = currentImages[currentImageIndex];
-            currentSpan.textContent = currentImageIndex + 1;
+            if (mainImage) mainImage.src = currentImages[currentImageIndex];
+            if (currentSpan) currentSpan.textContent = currentImageIndex + 1;
 
-            thumbnailsContainer.innerHTML = currentImages.map((img, index) => `
-                <div class="gallery-thumb ${index === currentImageIndex ? 'active' : ''}" onclick="setImage(${index})">
-                    <img src="${img}" alt="Thumbnail ${index + 1}" onerror="this.src='https://via.placeholder.com/120x100?text=Error'">
-                </div>
-            `).join('');
+            if (thumbnailsContainer) {
+                thumbnailsContainer.innerHTML = currentImages.map((img, index) => `
+                    <div class="gallery-thumb ${index === currentImageIndex ? 'active' : ''}" onclick="setImage(${index})">
+                        <img src="${img}" alt="Thumbnail ${index + 1}" onerror="this.src='https://via.placeholder.com/120x100'">
+                    </div>
+                `).join('');
+            }
 
-            mainImage.style.cursor = 'pointer';
-            mainImage.onclick = () => openLightbox(currentImageIndex);
+            if (mainImage) {
+                mainImage.style.cursor = 'pointer';
+                mainImage.onclick = () => openLightbox(currentImageIndex);
+            }
         }
 
         function setImage(index) {
@@ -1013,33 +986,38 @@
         }
 
         // ============================================
-        // LIGHTBOX FUNCTIONS
+        // LIGHTBOX
         // ============================================
         function openLightbox(index) {
             lightboxImageIndex = index;
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImg = document.getElementById('lightboxImage');
-            lightboxImg.src = currentImages[lightboxImageIndex];
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden';
+            const lightbox = $id('lightbox');
+            const lightboxImg = $id('lightboxImage');
+            if (lightboxImg) lightboxImg.src = currentImages[lightboxImageIndex];
+            if (lightbox) {
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
         }
 
         function closeLightbox() {
-            const lightbox = document.getElementById('lightbox');
-            lightbox.classList.remove('active');
-            document.body.style.overflow = '';
+            const lightbox = $id('lightbox');
+            if (lightbox) {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+            }
         }
 
         function changeLightboxImage(direction) {
             lightboxImageIndex += direction;
             if (lightboxImageIndex < 0) lightboxImageIndex = currentImages.length - 1;
             if (lightboxImageIndex >= currentImages.length) lightboxImageIndex = 0;
-            document.getElementById('lightboxImage').src = currentImages[lightboxImageIndex];
+            const img = $id('lightboxImage');
+            if (img) img.src = currentImages[lightboxImageIndex];
         }
 
         document.addEventListener('keydown', (e) => {
-            const lightbox = document.getElementById('lightbox');
-            if (!lightbox.classList.contains('active')) return;
+            const lightbox = $id('lightbox');
+            if (!lightbox || !lightbox.classList.contains('active')) return;
             if (e.key === 'Escape') closeLightbox();
             if (e.key === 'ArrowLeft') changeLightboxImage(-1);
             if (e.key === 'ArrowRight') changeLightboxImage(1);
@@ -1049,9 +1027,10 @@
         // MAP
         // ============================================
         function initMap() {
-            const mapContainer = document.getElementById('propertyMap');
-            if (!mapContainer || !currentProperty) {
-                console.error('Map container or property data not found');
+            const mapContainer = $id('propertyMap');
+            if (!mapContainer || !currentProperty) return;
+            if (typeof L === 'undefined') {
+                console.warn('Leaflet non chargé');
                 return;
             }
             
@@ -1073,7 +1052,7 @@
                     lat = cityCoords[city].lat;
                     lng = cityCoords[city].lng;
                 } else {
-                    lat = 33.5731; // Default Casablanca
+                    lat = 33.5731;
                     lng = -7.5898;
                 }
             }
@@ -1082,16 +1061,16 @@
             
             map = L.map('propertyMap').setView([lat, lng], 13);
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap contributors'
+                attribution: '&copy; OpenStreetMap'
             }).addTo(map);
 
             const icon = L.divIcon({
-                html: '<div style="background:#B89970;color:#1a1a2e;padding:8px 15px;font-weight:700;font-size:14px;border-radius:5px;box-shadow:0 2px 10px rgba(0,0,0,0.3);"><i class="fas fa-home"></i></div>',
+                html: '<div style="background:#B89970;color:#1a1a2e;padding:8px 15px;font-weight:700;border-radius:5px;"><i class="fas fa-home"></i></div>',
                 className: '',
                 iconSize: [30, 30]
             });
 
-            L.marker([lat, lng], { icon: icon })
+            L.marker([lat, lng], { icon })
                 .addTo(map)
                 .bindPopup(`<b>${currentProperty.title || 'Property'}</b><br>${currentProperty.neighborhood || ''}, ${currentProperty.city || ''}`)
                 .openPopup();
@@ -1105,7 +1084,7 @@
         async function loadSimilarProperties(currentId) {
             try {
                 const response = await fetch(`${API_URL}/properties`);
-                if (!response.ok) throw new Error('Failed to fetch properties');
+                if (!response.ok) return;
                 
                 const data = await response.json();
                 const propertiesList = Array.isArray(data) ? data : (data.data || data.properties || []);
@@ -1114,106 +1093,108 @@
                     .filter(p => p.id !== parseInt(currentId) && (p.city === currentProperty.city || p.type === currentProperty.type))
                     .slice(0, 3);
 
-                const grid = document.getElementById('similarPropertiesGrid');
+                const grid = $id('similarPropertiesGrid');
                 if (!grid) return;
                 
                 if (similar.length === 0) {
-                    grid.innerHTML = '<p style="text-align: center; color: var(--text-muted, #6c757d); grid-column: 1/-1;">No similar properties found.</p>';
+                    grid.innerHTML = '<p style="text-align:center;color:#6c757d;grid-column:1/-1;">No similar properties found.</p>';
                     return;
                 }
 
                 grid.innerHTML = similar.map(prop => {
                     const propCity = prop.city ? prop.city.charAt(0).toUpperCase() + prop.city.slice(1) : '';
                     return `
-                    <div class="property-card" style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-                        <div class="property-image" style="position: relative;">
-                            <img src="${prop.image_url || 'https://via.placeholder.com/400x300'}" alt="${prop.title || 'Property'}" loading="lazy" style="width: 100%; height: 200px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
-                            <div class="property-badges" style="position: absolute; top: 10px; left: 10px;">
-                                <span class="property-badge" style="background: var(--matte-brass, #B89970); color: white; padding: 5px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">${prop.transaction === 'sale' ? 'FOR SALE' : 'FOR RENT'}</span>
+                    <div class="property-card" style="background:white;border-radius:10px;overflow:hidden;box-shadow:0 4px 6px rgba(0,0,0,0.1);">
+                        <div class="property-image" style="position:relative;">
+                            <img src="${prop.image_url || 'https://via.placeholder.com/400x300'}" alt="${prop.title || 'Property'}" loading="lazy" style="width:100%;height:200px;object-fit:cover;" onerror="this.src='https://via.placeholder.com/400x300'">
+                            <div style="position:absolute;top:10px;left:10px;">
+                                <span style="background:#B89970;color:white;padding:5px 10px;border-radius:4px;font-size:0.75rem;font-weight:600;">${prop.transaction === 'sale' ? 'FOR SALE' : 'FOR RENT'}</span>
                             </div>
                         </div>
-                        <div class="property-content" style="padding: 20px;">
-                            <div class="property-location" style="color: var(--text-muted, #6c757d); font-size: 0.9rem; margin-bottom: 5px;">
+                        <div class="property-content" style="padding:20px;">
+                            <div style="color:#6c757d;font-size:0.9rem;margin-bottom:5px;">
                                 <i class="fas fa-location-dot"></i> ${prop.neighborhood || ''}, ${propCity}
                             </div>
-                            <h3 class="property-title" style="font-size: 1.1rem; margin: 0 0 10px 0; color: var(--bleu-nuit, #1a1a2e);">${prop.title || 'Property'}</h3>
-                            <div class="property-features" style="display: flex; gap: 15px; font-size: 0.85rem; color: var(--text-muted, #6c757d);">
+                            <h3 style="font-size:1.1rem;margin:0 0 10px 0;color:#1a1a2e;">${prop.title || 'Property'}</h3>
+                            <div style="display:flex;gap:15px;font-size:0.85rem;color:#6c757d;">
                                 <span><i class="fas fa-bed"></i> ${prop.bedrooms || 0}</span>
                                 <span><i class="fas fa-bath"></i> ${prop.bathrooms || 0}</span>
                                 <span><i class="fas fa-ruler-combined"></i> ${prop.surface || 0} m²</span>
                             </div>
-                            <div style="margin-top: 15px; font-family: var(--font-serif, serif); font-size: 1.2rem; color: var(--matte-brass, #B89970); font-weight: 700;">
+                            <div style="margin-top:15px;font-size:1.2rem;color:#B89970;font-weight:700;">
                                 ${prop.price_label || 'Price on request'}
                             </div>
-                            <a href="property-detail.html?id=${prop.id}" style="margin-top: 15px; width: 100%; text-align: center; display: block; padding: 10px; border: 1px solid var(--matte-brass, #B89970); color: var(--matte-brass, #B89970); text-decoration: none; border-radius: 5px; font-weight: 600; transition: 0.3s;" onmouseover="this.style.background='#B89970'; this.style.color='white'" onmouseout="this.style.background='transparent'; this.style.color='#B89970'">
+                            <a href="property-detail.html?id=${prop.id}" style="margin-top:15px;width:100%;text-align:center;display:block;padding:10px;border:1px solid #B89970;color:#B89970;text-decoration:none;border-radius:5px;font-weight:600;">
                                 View Details
                             </a>
                         </div>
-                    </div>
-                `}).join('');
+                    </div>`;
+                }).join('');
 
             } catch (error) {
-                console.error('Erreur chargement propriétés similaires:', error);
+                console.error('Erreur similar:', error);
             }
         }
 
         // ============================================
         // CONTACT FORM
         // ============================================
-        document.getElementById('contactPropertyForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const form = e.target;
-            const submitBtn = form.querySelector('.btn-submit');
-            const originalBtnText = submitBtn.innerHTML;
-            
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-            submitBtn.disabled = true;
+        const contactForm = $id('contactPropertyForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const submitBtn = contactForm.querySelector('.btn-submit');
+                const originalText = submitBtn.innerHTML;
+                
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                submitBtn.disabled = true;
 
-            const formData = {
-                full_name: document.getElementById('contactName').value,
-                email: document.getElementById('contactEmail').value,
-                phone: document.getElementById('contactPhone').value,
-                subject: 'Property Inquiry',
-                message: document.getElementById('contactMessage').value + 
-                         `\n\nProperty: ${currentProperty ? currentProperty.title : 'Unknown'}\nPrice: ${currentProperty ? currentProperty.price_label : ''}`
-            };
+                const formData = {
+                    full_name: $id('contactName').value,
+                    email: $id('contactEmail').value,
+                    phone: $id('contactPhone').value,
+                    subject: 'Property Inquiry',
+                    message: $id('contactMessage').value + 
+                             `\n\nProperty: ${currentProperty ? currentProperty.title : 'Unknown'}`
+                };
 
-            try {
-                const response = await fetch(`${API_URL}/contact`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(formData)
-                });
+                try {
+                    const response = await fetch(`${API_URL}/contact`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(formData)
+                    });
 
-                if (response.ok) {
-                    alert('Message sent successfully! We will contact you soon.');
-                    form.reset();
-                } else {
-                    alert('Error sending message. Please try again.');
+                    if (response.ok) {
+                        alert('Message sent successfully!');
+                        contactForm.reset();
+                    } else {
+                        alert('Error sending message.');
+                    }
+                } catch (error) {
+                    console.error('Erreur contact:', error);
+                    alert('Error connecting to server.');
+                } finally {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
                 }
-            } catch (error) {
-                console.error('Erreur envoi message:', error);
-                alert('Error connecting to server.');
-            } finally {
-                submitBtn.innerHTML = originalBtnText;
-                submitBtn.disabled = false;
-            }
-        });
+            });
+        }
 
         // ============================================
-        // GESTION DES FAVORIS
+        // FAVORIS
         // ============================================
         async function setupFavoriteButton(propertyId) {
-            const favoriteBtn = document.getElementById('favoriteBtn');
+            const favoriteBtn = $id('favoriteBtn');
             if (!favoriteBtn) return;
             
             const token = localStorage.getItem('token');
             const user = JSON.parse(localStorage.getItem('user') || 'null');
 
-            if (!token || !user || !API_URL) {
+            if (!token || !user) {
                 favoriteBtn.title = "Connectez-vous pour sauvegarder";
                 favoriteBtn.addEventListener('click', () => {
-                    if(confirm("Vous devez être connecté pour ajouter des favoris. Aller à la page de connexion ?")) {
+                    if (confirm("Vous devez être connecté. Aller à la page de connexion ?")) {
                         window.location.href = 'login.html';
                     }
                 });
@@ -1239,7 +1220,7 @@
                     updateFavoriteUI(data.isFavorite);
                 }
             } catch (err) {
-                console.error('Erreur vérification favori:', err);
+                console.error('Erreur favori:', err);
             }
 
             favoriteBtn.addEventListener('click', async () => {
@@ -1251,7 +1232,7 @@
                     const method = isCurrentlyFavorite ? 'DELETE' : 'POST';
                     
                     const res = await fetch(`${API_URL}/users/favorites/${propertyId}`, {
-                        method: method,
+                        method,
                         headers: { 
                             'Authorization': 'Bearer ' + token,
                             'Content-Type': 'application/json'
@@ -1261,7 +1242,7 @@
                     if (res.status === 401) {
                         localStorage.removeItem('token');
                         localStorage.removeItem('user');
-                        alert('Votre session a expiré. Veuillez vous reconnecter.');
+                        alert('Session expirée.');
                         window.location.href = 'login.html';
                         return;
                     }
@@ -1269,8 +1250,6 @@
                     if (res.ok) {
                         const data = await res.json();
                         updateFavoriteUI(data.isFavorite);
-                    } else {
-                        alert('Impossible de mettre à jour les favoris');
                     }
                 } catch (err) {
                     console.error('Erreur réseau favori:', err);
@@ -1281,7 +1260,8 @@
         }
 
         function updateFavoriteUI(isFavorite) {
-            const favoriteBtn = document.getElementById('favoriteBtn');
+            const favoriteBtn = $id('favoriteBtn');
+            if (!favoriteBtn) return;
             const icon = favoriteBtn.querySelector('i');
             
             if (isFavorite) {
@@ -1301,30 +1281,23 @@
         // ERROR HANDLING
         // ============================================
         function showError(message) {
-            const galleryLoading = document.getElementById('galleryLoading');
-            const loadingDetail = document.getElementById('loadingDetail');
-            
-            if (galleryLoading) {
-                galleryLoading.innerHTML = `
-                    <div class="error-detail">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        <h3>Error</h3>
-                        <p>${message}</p>
-                        <a href="properties.html" style="margin-top: 20px; display: inline-block; padding: 10px 20px; background: var(--matte-brass, #B89970); color: white; border-radius: 5px; text-decoration: none;">
-                            <i class="fas fa-arrow-left"></i> Back to Properties
-                        </a>
-                    </div>
-                `;
-            }
-            if (loadingDetail) {
-                loadingDetail.innerHTML = `
-                    <div class="error-detail">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        <h3>Error Loading Property</h3>
-                        <p>${message}</p>
-                    </div>
-                `;
-            }
+            safeHTML('galleryLoading', `
+                <div class="error-detail">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Error</h3>
+                    <p>${message}</p>
+                    <a href="properties.html" style="margin-top:20px;display:inline-block;padding:10px 20px;background:#B89970;color:white;border-radius:5px;text-decoration:none;">
+                        <i class="fas fa-arrow-left"></i> Back to Properties
+                    </a>
+                </div>
+            `);
+            safeHTML('loadingDetail', `
+                <div class="error-detail">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Error Loading Property</h3>
+                    <p>${message}</p>
+                </div>
+            `);
         }
     </script>
 </body>

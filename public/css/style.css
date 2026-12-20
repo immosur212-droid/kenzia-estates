@@ -2428,31 +2428,46 @@ h1 {
     .page-title { font-size: 1.8rem; }
 }
 /* ============================================
-   FIX blog-post.html — CORRECTION
+   FIX blog-post.html — v6 (cause racine : position:absolute)
    ============================================ */
 
-/* 1. ANNULER le display:flex forcé qui a tout cassé */
-.blog-post-hero,
-.post-hero-banner,
-[class*="post-hero"] {
-    display: revert !important;          /* revient au layout d'origine */
-    min-height: revert !important;
-    flex-direction: revert !important;
-    justify-content: revert !important;
-    align-items: revert !important;
+/* 1. La bannière : hauteur AUTO + padding, plus de débordement */
+.blog-post-hero {
+    position: relative !important;
+    height: auto !important;
+    min-height: 420px !important;
+    padding: 90px 20px 50px !important;   /* air sous la navbar + respiration */
+    overflow: visible !important;
+    display: block !important;
 }
 
-/* 2. Pousser le H1 vers le bas (margin, pas padding) */
+/* 2. LE FIX CLÉ : remettre le contenu dans le flux (annuler absolute) */
+.blog-post-hero-content {
+    position: relative !important;   /* ← était absolute, la cause du bug */
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;      /* annule tout centrage vertical forcé */
+    height: auto !important;
+    width: 100% !important;
+    max-width: 900px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    text-align: center;
+}
+
+/* 3. Annuler mon ancien margin-top de 70px qui décalait tout */
 .blog-post-hero-content h1,
 .blog-post-hero-content .page-title {
-    margin-top: 70px !important;         /* espace au-dessus du titre */
-    margin-bottom: 20px;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
 }
 
-/* 3. Responsive */
+/* 4. Responsive */
 @media (max-width: 768px) {
-    .blog-post-hero-content h1,
-    .blog-post-hero-content .page-title {
-        margin-top: 50px !important;
+    .blog-post-hero {
+        min-height: 340px !important;
+        padding: 70px 15px 40px !important;
     }
 }

@@ -2427,3 +2427,45 @@ h1 {
     
     .page-title { font-size: 1.8rem; }
 }
+/* ============================================
+   FIX blog-post.html — classe exacte identifiée
+   ============================================ */
+
+/* Le conteneur interne du titre */
+.blog-post-hero-content {
+    padding-top: 40px !important;    /* espace au-dessus du titre */
+    padding-bottom: 30px;
+}
+
+/* Le parent (la bannière sombre avec image de fond) */
+.blog-post-hero,
+.post-hero-banner,
+[class*="post-hero"] {
+    min-height: 380px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    background-position: center center !important;
+    background-size: cover !important;
+}
+
+/* Sécurité : le H1 ne touche jamais le haut */
+.blog-post-hero-content h1,
+.blog-post-hero-content .page-title {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .blog-post-hero-content {
+        padding-top: 25px !important;
+        padding-bottom: 20px;
+    }
+    .blog-post-hero,
+    .post-hero-banner,
+    [class*="post-hero"] {
+        min-height: 300px !important;
+    }
+}

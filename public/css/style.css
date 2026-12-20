@@ -2428,27 +2428,36 @@ h1 {
     .page-title { font-size: 1.8rem; }
 }
 /* ============================================
-   FIX blog-post.html — v6 (cause racine : position:absolute)
+   SUPPRESSION IMAGE DE COUVERTURE blog-post
    ============================================ */
 
-/* 1. La bannière : hauteur AUTO + padding, plus de débordement */
-.blog-post-hero {
-    position: relative !important;
-    height: auto !important;
-    min-height: 420px !important;
-    padding: 90px 20px 50px !important;   /* air sous la navbar + respiration */
-    overflow: visible !important;
-    display: block !important;
+/* 1. Supprimer l'image (qu'elle soit <img> ou background) */
+.blog-post-hero img,
+.blog-post-hero .cover-image,
+.blog-post-hero .hero-image {
+    display: none !important;
 }
 
-/* 2. LE FIX CLÉ : remettre le contenu dans le flux (annuler absolute) */
+.blog-post-hero {
+    background-image: none !important;
+    background: var(--bleu-nuit) !important;   /* fond uni bleu nuit */
+}
+
+/* 2. Bannière compacte : juste assez pour le titre */
+.blog-post-hero {
+    min-height: auto !important;
+    height: auto !important;
+    padding: 90px 20px 40px !important;   /* navbar + respiration */
+}
+
+/* 3. Contenu centré, pas de débordement */
 .blog-post-hero-content {
-    position: relative !important;   /* ← était absolute, la cause du bug */
+    position: relative !important;
     top: auto !important;
     left: auto !important;
     right: auto !important;
     bottom: auto !important;
-    transform: none !important;      /* annule tout centrage vertical forcé */
+    transform: none !important;
     height: auto !important;
     width: 100% !important;
     max-width: 900px !important;
@@ -2457,17 +2466,16 @@ h1 {
     text-align: center;
 }
 
-/* 3. Annuler mon ancien margin-top de 70px qui décalait tout */
 .blog-post-hero-content h1,
 .blog-post-hero-content .page-title {
     margin-top: 0 !important;
     padding-top: 0 !important;
+    color: var(--white) !important;
 }
 
 /* 4. Responsive */
 @media (max-width: 768px) {
     .blog-post-hero {
-        min-height: 340px !important;
-        padding: 70px 15px 40px !important;
+        padding: 70px 15px 30px !important;
     }
 }

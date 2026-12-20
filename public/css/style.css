@@ -2420,4 +2420,33 @@ body {
         padding-top: 70px;
     }
 }
+/* ============================================
+   FIX CHEVAUCHEMENT NAVBAR - PAGE BLOG
+   ============================================ */
+
+/* Ciblez le conteneur principal de blog.html */
+.blog-page,
+.blog-list-page,
+.blog-hero,
+.page-header {
+    padding-top: 100px; /* navbar (80px) + espace (20px) */
+    position: relative;
+    z-index: 1;
+}
+
+/* Sécurité : si le h1 est directement dans body */
+body > .blog-page h1,
+body > .blog-hero h1 {
+    margin-top: 0;
+}
+
+/* Version mobile */
+@media (max-width: 768px) {
+    .blog-page,
+    .blog-list-page,
+    .blog-hero,
+    .page-header {
+        padding-top: 90px;
+    }
+}
 EOF

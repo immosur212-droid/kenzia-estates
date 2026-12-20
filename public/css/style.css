@@ -2345,25 +2345,25 @@ select.form-control {
     }
 }
 /* ============================================
-   FIX DÉFINITIF v4 — NAVBAR = 75px (mesuré)
+   FIX DÉFINITIF v5 — ESPACE OPTIMAL
    ============================================ */
 :root {
     --navbar-height: 75px;
 }
 
-/* 1. Compensation globale : tout le contenu démarre sous la navbar */
+/* 1. Compensation navbar UNIQUE (garde 75px) */
 body {
     padding-top: var(--navbar-height) !important;
 }
 
-/* 2. Hero ACCUEIL : ajuster la hauteur pour ne pas dépasser */
+/* 2. Hero accueil : hauteur ajustée */
 .hero {
     height: calc(100vh - var(--navbar-height)) !important;
     min-height: calc(700px - var(--navbar-height)) !important;
     margin-top: 0 !important;
 }
 
-/* 3. Annuler margin-top sur les bannières de pages internes */
+/* 3. Bannières pages internes : padding-top RÉDUIT */
 .page-hero,
 .blog-hero,
 .blog-header,
@@ -2372,42 +2372,32 @@ body {
 .post-hero,
 .article-hero {
     margin-top: 0 !important;
-}
-
-/* 4. Air AU-DESSUS du titre sur les pages internes */
-.page-hero,
-.blog-hero,
-.blog-header,
-.blog-page-hero,
-.blog-post-hero,
-.post-hero,
-.article-hero {
+    padding-top: 30px !important;   /* ✅ réduit de 80px → 30px */
+    padding-bottom: 50px;
     position: relative;
-    padding-top: 80px !important;   /* titre bien dégagé sous la navbar */
-    padding-bottom: 60px;
     z-index: 1;
 }
 
-/* 5. Le H1 ne touche jamais le haut de sa bannière */
+/* 4. H1 propre */
 h1 {
     margin-top: 0 !important;
     position: relative;
     z-index: 10;
 }
 
-/* 6. Bannière sombre blog-post : centrage vertical du titre */
+/* 5. Bannière sombre blog-post : centrage vertical */
 .blog-post-hero,
 .post-hero,
 .article-hero {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: 340px;
+    min-height: 320px;
     background-position: center top;
 }
 
 /* ============================================
-   RESPONSIVE — on suit la hauteur réelle
+   RESPONSIVE
    ============================================ */
 @media (max-width: 992px) {
     :root { --navbar-height: 70px; }
@@ -2418,7 +2408,7 @@ h1 {
     
     .page-hero, .blog-hero, .blog-header,
     .blog-post-hero, .post-hero, .article-hero {
-        padding-top: 65px !important;
+        padding-top: 20px !important;
     }
 }
 
@@ -2431,7 +2421,7 @@ h1 {
     
     .page-hero, .blog-hero, .blog-header,
     .blog-post-hero, .post-hero, .article-hero {
-        padding-top: 50px !important;
+        padding-top: 15px !important;
         padding-bottom: 40px;
     }
     

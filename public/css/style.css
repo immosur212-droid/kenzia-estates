@@ -2345,56 +2345,60 @@ select.form-control {
     }
 }
 /* ============================================
-   FIX DÉFINITIF v3 — NAVBAR = 75px (mesuré)
+   FIX DÉFINITIF v4 — NAVBAR = 75px (mesuré)
    ============================================ */
 :root {
-    --navbar-height: 75px;          /* hauteur RÉELLE mesurée en console */
+    --navbar-height: 75px;
 }
 
-/* 1. Compensation globale : le contenu démarre pile sous la navbar */
+/* 1. Compensation globale : tout le contenu démarre sous la navbar */
 body {
     padding-top: var(--navbar-height) !important;
 }
 
-/* 2. Annuler tout margin-top résiduel (sinon double décalage) */
-.hero,
-.page-hero,
-[class*="hero"],
-[class*="header"],
-main > section:first-of-type,
-main > div:first-of-type {
+/* 2. Hero ACCUEIL : ajuster la hauteur pour ne pas dépasser */
+.hero {
+    height: calc(100vh - var(--navbar-height)) !important;
+    min-height: calc(700px - var(--navbar-height)) !important;
     margin-top: 0 !important;
 }
 
-/* 3. Air AU-DESSUS du titre sur les pages internes.
-      On EXCLUT .hero (accueil) pour ne pas casser son centrage plein écran. */
+/* 3. Annuler margin-top sur les bannières de pages internes */
 .page-hero,
 .blog-hero,
 .blog-header,
 .blog-page-hero,
 .blog-post-hero,
 .post-hero,
-.article-hero,
-main > section:first-of-type:not(.hero),
-main > div:first-of-type:not(.hero) {
+.article-hero {
+    margin-top: 0 !important;
+}
+
+/* 4. Air AU-DESSUS du titre sur les pages internes */
+.page-hero,
+.blog-hero,
+.blog-header,
+.blog-page-hero,
+.blog-post-hero,
+.post-hero,
+.article-hero {
     position: relative;
     padding-top: 80px !important;   /* titre bien dégagé sous la navbar */
     padding-bottom: 60px;
     z-index: 1;
 }
 
-/* 4. Le H1 ne touche jamais le haut de sa bannière */
+/* 5. Le H1 ne touche jamais le haut de sa bannière */
 h1 {
     margin-top: 0 !important;
     position: relative;
     z-index: 10;
 }
 
-/* 5. Bannière sombre du blog-post : centrage vertical du titre */
+/* 6. Bannière sombre blog-post : centrage vertical du titre */
 .blog-post-hero,
 .post-hero,
-.article-hero,
-main > section:first-of-type:not(.hero) {
+.article-hero {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -2407,22 +2411,29 @@ main > section:first-of-type:not(.hero) {
    ============================================ */
 @media (max-width: 992px) {
     :root { --navbar-height: 70px; }
+    
+    .hero {
+        height: calc(100vh - 70px) !important;
+    }
+    
     .page-hero, .blog-hero, .blog-header,
-    .blog-post-hero, .post-hero, .article-hero,
-    main > section:first-of-type:not(.hero),
-    main > div:first-of-type:not(.hero) {
+    .blog-post-hero, .post-hero, .article-hero {
         padding-top: 65px !important;
     }
 }
 
 @media (max-width: 768px) {
     :root { --navbar-height: 65px; }
+    
+    .hero {
+        height: calc(100vh - 65px) !important;
+    }
+    
     .page-hero, .blog-hero, .blog-header,
-    .blog-post-hero, .post-hero, .article-hero,
-    main > section:first-of-type:not(.hero),
-    main > div:first-of-type:not(.hero) {
+    .blog-post-hero, .post-hero, .article-hero {
         padding-top: 50px !important;
         padding-bottom: 40px;
     }
+    
     .page-title { font-size: 1.8rem; }
 }

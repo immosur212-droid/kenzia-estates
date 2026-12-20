@@ -2478,3 +2478,159 @@ h1 {
         padding: 70px 15px 30px !important;
     }
 }
+/* ============================================
+   NAVBAR PREMIUM — DESIGN AMÉLIORÉ
+   ============================================ */
+
+/* 1. Navbar : fond légèrement transparent + glassmorphism au scroll */
+.navbar {
+    background: rgba(248, 246, 243, 0.95) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 18px 0 !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    border-bottom: 1px solid transparent;
+}
+
+.navbar.scrolled {
+    padding: 12px 0 !important;
+    background: rgba(248, 246, 243, 0.98) !important;
+    box-shadow: 0 4px 30px rgba(26, 26, 46, 0.08) !important;
+    border-bottom: 1px solid rgba(184, 153, 112, 0.15);
+}
+
+/* 2. Wrapper : espacement premium */
+.nav-wrapper {
+    gap: 40px !important;
+    padding: 0 10px;
+}
+
+/* 3. Logo : légère animation au hover */
+.logo {
+    transition: transform 0.3s ease;
+}
+.logo:hover {
+    transform: scale(1.02);
+}
+
+/* 4. Menu : espacement aéré */
+.nav-list {
+    gap: 8px !important;   /* espace entre les liens */
+}
+
+/* 5. Liens de navigation : style premium */
+.nav-link {
+    position: relative;
+    padding: 8px 18px !important;
+    font-size: 0.88rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 1.2px !important;
+    text-transform: uppercase;
+    color: var(--bleu-nuit) !important;
+    border-radius: 4px;
+    transition: all 0.3s ease !important;
+}
+
+/* Effet hover : fond subtil + couleur laiton */
+.nav-link:hover {
+    color: var(--matte-brass) !important;
+    background: rgba(184, 153, 112, 0.08);
+}
+
+/* Indicateur actif : trait élégant en bas */
+.nav-link.active {
+    color: var(--matte-brass) !important;
+    font-weight: 600 !important;
+}
+
+.nav-link.active::after {
+    height: 2px !important;
+    background: var(--matte-brass) !important;
+    width: 60% !important;
+    left: 20% !important;
+    border-radius: 2px;
+}
+
+/* 6. Bouton Contact Us : version premium */
+.nav-link-cta {
+    background: linear-gradient(135deg, var(--matte-brass) 0%, #a0845e 100%) !important;
+    color: var(--white) !important;
+    padding: 12px 28px !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(184, 153, 112, 0.3);
+    border: 1px solid transparent;
+    transition: all 0.3s ease !important;
+}
+
+.nav-link-cta:hover {
+    background: linear-gradient(135deg, var(--bleu-nuit) 0%, #2a2a4e 100%) !important;
+    color: var(--white) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(26, 26, 46, 0.25);
+    border-color: var(--matte-brass);
+}
+
+.nav-link-cta::after {
+    display: none !important;
+}
+
+/* 7. Bouton Se connecter : style épuré */
+.user-dropdown-btn,
+.btn-login {
+    padding: 10px 20px !important;
+    border: 1.5px solid var(--border-light) !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease !important;
+    background: transparent !important;
+}
+
+.user-dropdown-btn:hover,
+.btn-login:hover {
+    border-color: var(--matte-brass) !important;
+    color: var(--matte-brass) !important;
+    background: rgba(184, 153, 112, 0.05) !important;
+    transform: translateY(-1px);
+}
+
+/* 8. Icône utilisateur : plus visible */
+.user-dropdown-btn i {
+    font-size: 1.1rem;
+    color: var(--matte-brass);
+}
+
+/* 9. Séparateur subtil avant Contact Us (optionnel) */
+.nav-link-cta {
+    margin-left: 15px;
+}
+
+/* ============================================
+   RESPONSIVE — mobile premium
+   ============================================ */
+@media (max-width: 992px) {
+    .nav-menu {
+        background: rgba(248, 246, 243, 0.98) !important;
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+    }
+    
+    .nav-list {
+        gap: 5px !important;
+    }
+    
+    .nav-link {
+        padding: 12px 18px !important;
+        font-size: 0.95rem !important;
+        width: 100%;
+    }
+    
+    .nav-link-cta {
+        margin-left: 0;
+        margin-top: 15px;
+        text-align: center;
+    }
+}

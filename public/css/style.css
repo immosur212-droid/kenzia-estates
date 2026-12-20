@@ -2634,3 +2634,75 @@ h1 {
         text-align: center;
     }
 }
+/* ============================================
+   FIX CHEVAUCHEMENT — Contact Us compact
+   ============================================ */
+
+/* 1. Forcer le texte sur UNE seule ligne */
+.nav-link-cta {
+    white-space: nowrap !important;   /* ← empêche "CONTACT US" de passer à la ligne */
+    padding: 10px 22px !important;    /* ← réduit (était 12px 28px) */
+    font-size: 0.85rem !important;    /* ← légèrement plus petit */
+    min-width: auto !important;
+    width: auto !important;
+    line-height: 1.2 !important;
+}
+
+/* 2. Réduire l'espacement global du menu */
+.nav-list {
+    gap: 4px !important;   /* ← était 8px, trop large */
+}
+
+/* 3. Liens plus compacts */
+.nav-link {
+    padding: 8px 12px !important;   /* ← était 8px 18px */
+    font-size: 0.82rem !important;  /* ← était 0.88rem */
+    letter-spacing: 1px !important;
+}
+
+/* 4. Réduire le gap global du wrapper */
+.nav-wrapper {
+    gap: 25px !important;   /* ← était 40px */
+}
+
+/* 5. Logo un peu plus petit pour faire de la place */
+.logo-img {
+    height: 45px !important;   /* ← était 55px */
+}
+
+/* 6. Espacement entre Contact Us et Se connecter */
+.nav-link-cta {
+    margin-right: 10px;
+}
+
+/* ============================================
+   RESPONSIVE — éviter tout chevauchement
+   ============================================ */
+@media (max-width: 1200px) {
+    .nav-link {
+        padding: 6px 8px !important;
+        font-size: 0.78rem !important;
+        letter-spacing: 0.8px !important;
+    }
+    
+    .nav-link-cta {
+        padding: 8px 16px !important;
+        font-size: 0.8rem !important;
+    }
+    
+    .logo-img {
+        height: 40px !important;
+    }
+    
+    .nav-wrapper {
+        gap: 15px !important;
+    }
+}
+
+@media (max-width: 992px) {
+    /* Sur tablette/mobile : tout passe dans le menu hamburger, pas de chevauchement */
+    .nav-link-cta {
+        margin-right: 0;
+        margin-top: 10px;
+    }
+}

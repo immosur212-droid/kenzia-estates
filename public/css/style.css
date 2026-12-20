@@ -25,7 +25,9 @@
     
     --section-padding: 100px 0;
     --container-width: 1200px;
-    --navbar-height: 80px;
+    
+    /* ✅ MODIFIÉ : hauteur RÉELLE de la navbar (logo 55px + padding 15px*2) + marge de sécurité */
+    --navbar-height: 90px;
     
     --transition-fast: 0.3s ease;
     --transition-smooth: 0.5s ease;
@@ -57,6 +59,9 @@ body {
     color: var(--bleu-nuit);
     background-color: var(--off-white);
     overflow-x: hidden;
+    
+    /* ✅ MODIFIÉ : compensation UNIQUE pour la navbar fixe */
+    padding-top: var(--navbar-height) !important;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -216,6 +221,7 @@ ul {
     background: var(--bleu-nuit);
     color: var(--white);
 }
+
 /* ============================================
    NAVIGATION MENU
    ============================================ */
@@ -377,7 +383,7 @@ ul {
     display: flex;
     align-items: center;
     overflow: hidden;
-    margin-top: var(--navbar-height);
+    /* ✅ MODIFIÉ : margin-top supprimé — le padding-top du body gère la compensation */
 }
 
 .hero-slider {
@@ -616,7 +622,6 @@ ul {
     margin-bottom: 60px;
 }
 
-/* Logo Footer */
 .footer-logo {
     display: inline-block;
     margin-bottom: 20px;
@@ -789,7 +794,6 @@ ul {
    RESPONSIVE DESIGN
    ============================================ */
 
-/* Logo responsive */
 @media (min-width: 1400px) {
     .logo-img {
         height: 60px;
@@ -824,7 +828,6 @@ ul {
     }
 }
 
-/* Navigation responsive */
 @media (max-width: 1200px) {
     .nav-list {
         gap: 25px;
@@ -952,11 +955,12 @@ ul {
         width: 100%;
     }
 }
+
 /* ============================================
    NAV LINK CTA - Contact Us avec fond
    ============================================ */
 .nav-link-cta {
-    background: var(--matte-brass); /* #B89970 */
+    background: var(--matte-brass);
     color: var(--bleu-nuit) !important;
     padding: 10px 25px !important;
     border-radius: 3px;
@@ -966,7 +970,7 @@ ul {
 }
 
 .nav-link-cta::after {
-    display: none; /* Supprime le soulignement doré */
+    display: none;
 }
 
 .nav-link-cta:hover {
@@ -974,7 +978,6 @@ ul {
     color: var(--white) !important;
 }
 
-/* Responsive : adapter sur mobile */
 @media (max-width: 992px) {
     .nav-link-cta {
         padding: 12px 30px !important;
@@ -983,23 +986,26 @@ ul {
         margin-top: 10px;
     }
 }
+
 /* ============================================
    PAGE CONTACT - STYLES SPÉCIFIQUES
    ============================================ */
 
-/* Page Header (Bannière de la page) */
 .page-hero {
     background: var(--bleu-nuit);
     color: var(--white);
     text-align: center;
     padding: 160px 20px 80px;
-    margin-top: var(--navbar-height);
+    /* ✅ MODIFIÉ : margin-top supprimé — le padding-top du body gère la compensation */
+    margin-top: 0;
 }
 
 .page-title {
     font-size: 3rem;
     color: var(--white);
     margin-bottom: 15px;
+    position: relative;
+    z-index: 10;
 }
 
 .page-subtitle {
@@ -1009,7 +1015,6 @@ ul {
     color: var(--sandstone);
 }
 
-/* Contact Section Layout */
 .contact-section {
     background: var(--off-white);
 }
@@ -1021,7 +1026,6 @@ ul {
     align-items: start;
 }
 
-/* --- Colonne Gauche : Informations --- */
 .contact-info h2 {
     font-size: 2rem;
     margin-bottom: 20px;
@@ -1086,7 +1090,6 @@ ul {
     color: var(--bleu-nuit);
 }
 
-/* --- Colonne Droite : Formulaire --- */
 .contact-form-wrapper {
     background: var(--white);
     padding: 50px;
@@ -1167,9 +1170,6 @@ select.form-control {
     font-weight: 500;
 }
 
-/* ============================================
-   RESPONSIVE - PAGE CONTACT
-   ============================================ */
 @media (max-width: 992px) {
     .contact-grid {
         grid-template-columns: 1fr;
@@ -1198,11 +1198,11 @@ select.form-control {
         padding: 30px 20px;
     }
 }
+
 /* ============================================
    PAGE ABOUT - STYLES SPÉCIFIQUES
    ============================================ */
 
-/* Our Story Section */
 .our-story {
     background: var(--white);
 }
@@ -1243,7 +1243,6 @@ select.form-control {
     box-shadow: var(--shadow-lg);
 }
 
-/* Our Values Section */
 .our-values {
     background: var(--off-white);
 }
@@ -1292,7 +1291,6 @@ select.form-control {
     line-height: 1.7;
 }
 
-/* Why Choose Us Section */
 .why-choose-us {
     background: var(--white);
 }
@@ -1338,7 +1336,6 @@ select.form-control {
     font-size: 0.95rem;
 }
 
-/* Our Team Section */
 .our-team {
     background: var(--off-white);
 }
@@ -1402,7 +1399,6 @@ select.form-control {
     font-size: 0.95rem;
 }
 
-/* Our Commitment Section */
 .our-commitment {
     background: var(--bleu-nuit);
     color: var(--white);
@@ -1463,9 +1459,6 @@ select.form-control {
     color: var(--matte-brass);
 }
 
-/* ============================================
-   RESPONSIVE - PAGE ABOUT
-   ============================================ */
 @media (max-width: 992px) {
     .story-grid {
         grid-template-columns: 1fr;
@@ -1506,11 +1499,11 @@ select.form-control {
         height: 300px;
     }
 }
+
 /* ============================================
    PAGE PROPERTIES - STYLES SPÉCIFIQUES
    ============================================ */
 
-/* Toolbar */
 .properties-toolbar {
     display: flex;
     justify-content: space-between;
@@ -1569,7 +1562,6 @@ select.form-control {
     outline: none;
 }
 
-/* Layout : Sidebar + Grid */
 .properties-layout {
     display: grid;
     grid-template-columns: 280px 1fr;
@@ -1577,7 +1569,6 @@ select.form-control {
     align-items: start;
 }
 
-/* Map Container */
 .map-container {
     margin-bottom: 30px;
     border-radius: 5px;
@@ -1590,9 +1581,6 @@ select.form-control {
     width: 100%;
 }
 
-/* ============================================
-   SIDEBAR FILTRES
-   ============================================ */
 .filters-sidebar {
     background: var(--white);
     padding: 30px;
@@ -1649,7 +1637,6 @@ select.form-control {
     color: var(--bleu-nuit);
 }
 
-/* Filter Tabs (Transaction, Bedrooms) */
 .filter-tabs {
     display: flex;
     flex-wrap: wrap;
@@ -1680,7 +1667,6 @@ select.form-control {
     font-weight: 600;
 }
 
-/* Price Inputs */
 .price-inputs {
     display: flex;
     align-items: center;
@@ -1706,7 +1692,6 @@ select.form-control {
     gap: 8px;
 }
 
-/* Mobile Filter Toggle */
 .filters-mobile-toggle {
     display: none;
     position: fixed;
@@ -1726,16 +1711,12 @@ select.form-control {
     align-items: center;
 }
 
-/* ============================================
-   PROPERTIES GRID
-   ============================================ */
 .properties-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 25px;
 }
 
-/* Property Card (version améliorée) */
 .property-card {
     background: var(--white);
     overflow: hidden;
@@ -1883,13 +1864,11 @@ select.form-control {
     font-size: 0.85rem;
 }
 
-/* Load More */
 .load-more-wrapper {
     text-align: center;
     margin-top: 50px;
 }
 
-/* No Results */
 .no-results {
     text-align: center;
     padding: 80px 20px;
@@ -1911,9 +1890,6 @@ select.form-control {
     color: var(--text-muted);
 }
 
-/* ============================================
-   RESPONSIVE - PAGE PROPERTIES
-   ============================================ */
 @media (max-width: 1024px) {
     .properties-layout {
         grid-template-columns: 250px 1fr;
@@ -1993,11 +1969,11 @@ select.form-control {
         gap: 10px;
     }
 }
+
 /* ============================================
    PAGE SERVICES - STYLES SPÉCIFIQUES
    ============================================ */
 
-/* Services Overview */
 .services-overview {
     background: var(--off-white);
 }
@@ -2111,9 +2087,6 @@ select.form-control {
     width: 100%;
 }
 
-/* ============================================
-   PROCESS SECTION
-   ============================================ */
 .process-section {
     background: var(--white);
 }
@@ -2213,9 +2186,6 @@ select.form-control {
     margin: 0;
 }
 
-/* ============================================
-   ADDITIONAL SERVICES
-   ============================================ */
 .additional-services {
     background: var(--off-white);
 }
@@ -2266,9 +2236,6 @@ select.form-control {
     margin: 0;
 }
 
-/* ============================================
-   FAQ SECTION
-   ============================================ */
 .faq-section {
     background: var(--white);
 }
@@ -2331,9 +2298,6 @@ select.form-control {
     margin: 0;
 }
 
-/* ============================================
-   RESPONSIVE - PAGE SERVICES
-   ============================================ */
 @media (max-width: 992px) {
     .service-card {
         padding: 40px 30px;
@@ -2380,41 +2344,52 @@ select.form-control {
         grid-template-columns: 1fr;
     }
 }
+
 /* ============================================
-   CORRECTION CHEVAUCHEMENT NAVBAR (Blog & Autres pages)
+   FIX DÉFINITIF — CHEVAUCHEMENT NAVBAR / TITRES
+   (blog.html, blog-post.html, contact, etc.)
    ============================================ */
 
-/* 1. Compensation globale unique pour la navbar fixe */
-body {
-    padding-top: var(--navbar-height); /* Pousse tout le contenu sous la navbar (80px par défaut) */
-}
-
-/* 2. Ajustement des bannières de page (Contact, Blog, etc.) */
-/* On cible .page-hero ainsi que d'éventuelles classes spécifiques au blog */
+/* 1. Bannières de page : on cible toutes les classes plausibles
+      + un sélecteur structurel de secours (première section du <main>) */
 .page-hero,
 .blog-hero,
-.blog-header {
-    background: var(--bleu-nuit);
-    color: var(--white);
-    text-align: center;
-    /* Le padding-top de 160px inclut les 80px de la navbar + 80px d'espace visuel respirant */
-    padding: 160px 20px 80px; 
-    margin-top: 0; /* CORRECTION : Suppression du margin-top qui causait un décalage double ou un chevauchement */
+.blog-header,
+.blog-page-hero,
+.blog-post-hero,
+.post-hero,
+.article-hero,
+main > .section:first-child,
+main > section:first-child {
+    position: relative;
+    margin-top: 0 !important;
+    padding-top: 80px !important;
+    padding-bottom: 60px;
+    z-index: 1;
 }
 
+/* Le titre ne doit JAMAIS être aspiré vers le haut */
+.page-hero h1,
+.blog-hero h1,
+.blog-header h1,
+.blog-post-hero h1,
+.post-hero h1,
+.article-hero h1,
 .page-title {
-    font-size: 3rem;
-    color: var(--white);
-    margin-bottom: 15px;
+    margin-top: 0 !important;
     position: relative;
     z-index: 10;
 }
 
-.page-subtitle {
-    font-family: var(--font-serif);
-    font-size: 1.3rem;
-    font-style: italic;
-    color: var(--sandstone);
+/* 2. Filet de sécurité universel pour les bannières sombres (blog-post) */
+.blog-post-hero,
+.post-hero,
+.article-hero {
+    background-position: center top;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 320px;
 }
 
 /* 3. Sécurité supplémentaire pour le contenu principal du blog si pas de hero */
@@ -2424,17 +2399,22 @@ main.blog-post-container {
 }
 
 /* ============================================
-   RESPONSIVE - CORRECTION NAVBAR
+   RESPONSIVE — FIX NAVBAR
    ============================================ */
 @media (max-width: 992px) {
     :root {
-        --navbar-height: 70px; /* Ajustement si la navbar rétrécit sur tablette */
+        --navbar-height: 80px;
     }
     
     .page-hero,
     .blog-hero,
-    .blog-header {
-        padding: 140px 20px 60px;
+    .blog-header,
+    .blog-post-hero,
+    .post-hero,
+    .article-hero,
+    main > .section:first-child,
+    main > section:first-child {
+        padding-top: 60px !important;
     }
     
     .page-title {
@@ -2444,13 +2424,19 @@ main.blog-post-container {
 
 @media (max-width: 768px) {
     :root {
-        --navbar-height: 60px; /* Ajustement pour mobile (menu hamburger) */
+        --navbar-height: 70px;
     }
 
     .page-hero,
     .blog-hero,
-    .blog-header {
-        padding: 120px 20px 50px;
+    .blog-header,
+    .blog-post-hero,
+    .post-hero,
+    .article-hero,
+    main > .section:first-child,
+    main > section:first-child {
+        padding-top: 45px !important;
+        padding-bottom: 40px;
     }
     
     .page-title {

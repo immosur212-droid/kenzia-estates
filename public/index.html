@@ -334,55 +334,29 @@
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="container">
-            <div class="nav-wrapper">
-                <a href="/index.html" class="logo">
-                    <img src="images/logo.png" alt="Kenzia Estates" class="logo-img">
-                </a>
-                
-                <!-- Menu Desktop -->
-                <div class="nav-menu desktop-menu" id="desktopNavMenu">
-                    <ul class="nav-list">
-                        <li><a href="/index.html" class="nav-link active">Home</a></li>
-                        <li><a href="/properties.html" class="nav-link">Properties</a></li>
-                        <li><a href="/services.html" class="nav-link">Services</a></li>
-                        <li><a href="/about.html" class="nav-link">About</a></li>
-                        <li><a href="/blog.html" class="nav-link">Blog</a></li>
-                        <li><a href="/contact.html" class="nav-link nav-link-cta">Contact Us</a></li>
-                    </ul>
-                </div>
-                
-                <!-- Auth Desktop -->
-                <a href="/login.html" class="auth-button desktop-auth" id="authButton">
-                    <i class="fas fa-user"></i>
-                    <span>Se connecter</span>
-                </a>
+    <!-- Container où la navbar sera injectée -->
+<div id="navbar-container"></div>
 
-                <!-- Menu utilisateur (Desktop uniquement) -->
-                <div class="user-menu-container" id="userMenuContainer">
-                    <button class="user-dropdown-btn" onclick="toggleUserDropdown()">
-                        <div class="user-avatar" id="userAvatar">U</div>
-                        <span id="userNameDisplay">User</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </button>
-                    <div class="dropdown-content" id="userDropdown">
-                        <a href="/my-properties.html"><i class="fas fa-home"></i> Mes Biens</a>
-                        <a href="/dashboard.html" id="adminDropdownLink" style="display: none;"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
-                        <div class="dropdown-divider"></div>
-                        <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
-                    </div>
-                </div>
-                
-                <!-- Hamburger (Mobile uniquement) -->
-                <button class="hamburger" id="hamburger">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-        </div>
-    </nav>
+<!-- Script de chargement (à mettre juste avant </body>) -->
+<script>
+    fetch('components/navbar.html')
+        .then(response => response.text())
+        .then(html => {
+            document.getElementById('navbar-container').innerHTML = html;
+            
+            // Activer le lien correspondant à la page actuelle
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Réinitialiser le menu hamburger après chargement
+            initNavbar();
+        });
+</script>
 
     <!-- Menu Mobile (Séparé du flux normal) -->
     <div class="nav-overlay" id="navOverlay"></div>

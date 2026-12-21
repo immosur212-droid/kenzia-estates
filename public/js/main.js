@@ -495,3 +495,40 @@ if (contactForm) {
         }, 1500);
     });
 }
+function initNavbar() {
+    // Hamburger menu
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+    
+    if (hamburger && navMenu) {
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+    }
+    
+    // Dropdown utilisateur
+    const userBtn = document.querySelector('.user-dropdown-btn');
+    const dropdown = document.querySelector('.dropdown-content');
+    
+    if (userBtn && dropdown) {
+        userBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        });
+        
+        document.addEventListener('click', () => {
+            dropdown.style.display = 'none';
+        });
+    }
+    
+    // Scroll effect
+    window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+}

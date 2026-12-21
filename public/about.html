@@ -19,31 +19,29 @@
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="container">
-            <div class="nav-wrapper">
-                <a href="index.html" class="logo">
-                    <img src="images/logo.png" alt="Kenzia Estates" class="logo-img">
-                </a>
-                
-                <div class="nav-menu" id="navMenu">
-                    <ul class="nav-list">
-                        <li><a href="index.html" class="nav-link">Home</a></li>
-                        <li><a href="/properties.html" class="nav-link">Properties</a></li>
-                        <li><a href="/services.html" class="nav-link">Services</a></li>
-                        <li><a href="/about.html" class="nav-link active">About</a></li>
-                        <li><a href="/contact.html" class="nav-link nav-link-cta">Contact Us</a></li>
-                    </ul>
-                </div>
-                
-                <button class="hamburger" id="hamburger">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-        </div>
-    </nav>
+    <!-- Container où la navbar sera injectée -->
+<div id="navbar-container"></div>
+
+<!-- Script de chargement (à mettre juste avant </body>) -->
+<script>
+    fetch('components/navbar.html')
+        .then(response => response.text())
+        .then(html => {
+            document.getElementById('navbar-container').innerHTML = html;
+            
+            // Activer le lien correspondant à la page actuelle
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Réinitialiser le menu hamburger après chargement
+            initNavbar();
+        });
+</script>
 
     <!-- Page Header -->
     <section class="page-hero">

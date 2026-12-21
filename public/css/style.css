@@ -2706,3 +2706,94 @@ h1 {
         margin-top: 10px;
     }
 }
+/* ============================================
+   FIX BOUTON "SE CONNECTER" — alignement + style
+   ============================================ */
+
+/* 1. Forcer l'alignement horizontal (icône + texte côte à côte) */
+.user-dropdown-btn {
+    display: flex !important;
+    flex-direction: row !important;   /* ← force l'horizontal */
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;              /* espace entre icône et texte */
+    
+    /* Supprimer le fond blanc et la bordure */
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    
+    /* Style cohérent avec les autres liens */
+    padding: 8px 16px !important;
+    font-size: 0.88rem !important;
+    font-weight: 500 !important;
+    color: var(--bleu-nuit) !important;
+    letter-spacing: 0.5px;
+    
+    transition: all 0.3s ease !important;
+}
+
+/* 2. Icône utilisateur : taille et couleur cohérentes */
+.user-dropdown-btn i {
+    font-size: 1rem !important;
+    color: var(--matte-brass) !important;
+    margin: 0 !important;
+}
+
+/* 3. Hover : effet subtil comme les autres liens */
+.user-dropdown-btn:hover {
+    color: var(--matte-brass) !important;
+    background: rgba(184, 153, 112, 0.08) !important;
+    border-radius: 4px;
+    transform: none !important;
+}
+
+/* 4. Dropdown content (menu déroulant) : style premium */
+.dropdown-content {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--white);
+    min-width: 180px;
+    box-shadow: 0 10px 40px rgba(26, 26, 46, 0.15);
+    border-radius: 6px;
+    margin-top: 10px;
+    overflow: hidden;
+    z-index: 1000;
+    border: 1px solid rgba(184, 153, 112, 0.1);
+}
+
+.dropdown-content a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    color: var(--bleu-nuit);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.dropdown-content a:hover {
+    background: rgba(184, 153, 112, 0.08);
+    color: var(--matte-brass);
+}
+
+.dropdown-content a i {
+    color: var(--matte-brass);
+    font-size: 0.9rem;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1200px) {
+    .user-dropdown-btn {
+        padding: 6px 12px !important;
+        font-size: 0.82rem !important;
+    }
+    
+    .user-dropdown-btn i {
+        font-size: 0.9rem !important;
+    }
+}

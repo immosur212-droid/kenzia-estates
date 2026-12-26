@@ -578,29 +578,40 @@
 document.addEventListener('DOMContentLoaded', () => {
     const token = localStorage.getItem('token');
     const user = JSON.parse(localStorage.getItem('user') || 'null');
-    
+
     const authButton = document.getElementById('authButton');
     const userMenuContainer = document.getElementById('userMenuContainer');
     const userNameDisplay = document.getElementById('userNameDisplay');
     const userAvatar = document.getElementById('userAvatar');
     const adminDropdownLink = document.getElementById('adminDropdownLink');
     const mobileLoginContainer = document.getElementById('mobileLoginContainer');
+    const logoutBtn = document.getElementById('logoutBtn');
 
     if (token && user) {
         // ✅ Utilisateur connecté
         if (authButton) authButton.style.display = 'none';
         if (userMenuContainer) userMenuContainer.style.display = 'block';
         if (mobileLoginContainer) mobileLoginContainer.style.display = 'none';
-        
+
         const displayName = user.full_name || user.email.split('@')[0];
         if (userNameDisplay) userNameDisplay.textContent = displayName;
         if (userAvatar) userAvatar.textContent = displayName.charAt(0).toUpperCase();
         if (user.role === 'admin' && adminDropdownLink) adminDropdownLink.style.display = 'flex';
     } else {
-        // ✅ Utilisateur non connecté
-        if (authButton) authButton.style.display = 'flex';
+        // ❌ Utilisateur non connecté
+        if (authButton) authButton.style.display = 'block';
         if (userMenuContainer) userMenuContainer.style.display = 'none';
         if (mobileLoginContainer) mobileLoginContainer.style.display = 'block';
+    }
+
+    // Déconnexion
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        });
     }
 });
 

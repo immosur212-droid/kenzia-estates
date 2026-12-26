@@ -17,8 +17,10 @@
                 <li><a href="contact.html" class="nav-link nav-link-cta">Contact Us</a></li>
             </ul>
 
-            <!-- Bouton connexion -->
-            <div class="user-menu">
+            <!-- ============================================
+                 ÉTAT DÉCONNECTÉ : Bouton "Se connecter"
+                 ============================================ -->
+            <div id="authButton" class="user-menu">
                 <button class="user-dropdown-btn">
                     <i class="fas fa-user"></i>
                     <span>Se connecter</span>
@@ -26,6 +28,31 @@
                 <div class="dropdown-content">
                     <a href="login.html"><i class="fas fa-sign-in-alt"></i> Connexion</a>
                     <a href="register.html"><i class="fas fa-user-plus"></i> Inscription</a>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 ÉTAT CONNECTÉ : Menu utilisateur
+                 ============================================ -->
+            <div id="userMenuContainer" class="user-menu-container" style="display: none;">
+                <button class="user-dropdown-btn">
+                    <div class="user-avatar" id="userAvatar">K</div>
+                    <span id="userNameDisplay">Utilisateur</span>
+                </button>
+                <div class="dropdown-content">
+                    <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Mon tableau de bord</a>
+                    <a href="profile.html"><i class="fas fa-user"></i> Mon profil</a>
+                    <a href="favorites.html"><i class="fas fa-heart"></i> Mes favoris</a>
+                    <a href="messages.html"><i class="fas fa-envelope"></i> Messages</a>
+                    
+                    <!-- Lien admin (caché par défaut, visible si role === 'admin') -->
+                    <div class="dropdown-divider"></div>
+                    <a href="admin.html" id="adminDropdownLink" style="display: none;">
+                        <i class="fas fa-cog"></i> Administration
+                    </a>
+                    
+                    <div class="dropdown-divider"></div>
+                    <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Se déconnecter</a>
                 </div>
             </div>
 
@@ -38,3 +65,8 @@
         </div>
     </div>
 </nav>
+
+<!-- Lien login mobile (pour le menu mobile) -->
+<li id="mobileLoginContainer" class="mobile-login-link" style="display: none;">
+    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Se connecter</a>
+</li>
